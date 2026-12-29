@@ -246,3 +246,5 @@ for s in SITES:
         (d/a['slug']).mkdir(); (d/a['slug']/"index.html").write_text(page(s,base,u,a['title'],a['desc'],a['kw'],a['img'],body,g,False,"article"))
     urls=[base]+[base+a['slug']+"/" for a in s['arts']]
     (d/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>\n" for u in urls)+"</urlset>\n")
+V='googledbef33a8b84ba3f9.html'; B='<meta name="msvalidate.01" content="11F4CF657AA4CAE5FFEBA0D905EFBA28">'
+for s in SITES: q=out/s['repo']; (q/V).write_text('google-site-verification: '+V); i=q/'index.html'; i.write_text(i.read_text().replace('</title>','</title>'+B,1))
